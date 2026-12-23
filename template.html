@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Press Palette Lab</title><style>/* CSS */</style></head>
+<body>
+<header><h1>Press Palette Lab</h1><span>Limited-color digital illustration proof</span></header>
+<main>
+<p class="intro">Compare a clean flat-color proof with a stippled proof before committing to a small digital palette. Both use exactly the same set of colors.</p>
+<section class="controls" aria-label="Proof settings">
+<div class="control-set"><label for="scene">Source illustration</label><select id="scene"><option value="estuary">Evening estuary</option><option value="orchard">Autumn orchard</option></select><p class="legend">144 × 96 pixels · synthetic RGB artwork</p></div>
+<div><div class="palette-top"><div class="control-set"><label for="preset">Palette</label><select id="preset"><option value="coastal">Coastal poster · 4 colors</option><option value="earth">Autumn print · 5 colors</option><option value="mono">Three-tone monochrome</option><option value="custom">Custom palette</option></select></div><button id="add" type="button">Add color</button><button id="remove" type="button">Remove last</button></div><div class="swatches" id="swatches"></div></div>
+</section>
+<p id="error" class="error" role="alert"></p>
+<section class="comparison" aria-labelledby="proofTitle"><h2 id="proofTitle">Proof comparison</h2><div class="board">
+<div class="sheet"><figure><figcaption><h3>Source plate</h3><span class="note">Full RGB, no palette limit</span></figcaption><canvas width="144" height="96" id="source" role="img" aria-label="Original synthetic illustration"></canvas></figure><p class="note">Reference only; not exported as a reduced-color proof.</p></div>
+<div class="sheet"><figure><figcaption><h3>Flat color</h3><span class="note">Nearest OKLab color</span></figcaption><canvas width="144" height="96" id="nearest" role="img" aria-label="Nearest palette color mapped illustration"></canvas></figure><div class="metrics"><div>Pixel error <b id="nearestPixel">—</b></div><div>Local tone error <b id="nearestLocal">—</b></div></div><div class="bands" id="nearestBands" aria-label="Nearest palette proportions"></div></div>
+<div class="sheet"><figure><figcaption><h3>Error diffusion</h3><span class="note">Floyd–Steinberg stipple</span></figcaption><canvas width="144" height="96" id="diffusion" role="img" aria-label="Error diffusion mapped illustration"></canvas></figure><div class="metrics"><div>Pixel error <b id="diffusionPixel">—</b></div><div>Local tone error <b id="diffusionLocal">—</b></div></div><div class="bands" id="diffusionBands" aria-label="Diffusion palette proportions"></div></div>
+</div><p id="verdict" aria-live="polite"></p></section>
+<div class="report"><section><h2>Color usage</h2><table class="counts"><thead><tr><th scope="col">Palette color</th><th scope="col">Flat pixels</th><th scope="col">Diffused pixels</th></tr></thead><tbody id="counts"></tbody></table><p class="legend">Each proof contains 13,824 pixels. Numbers are exact; unused colors remain listed.</p></section>
+<section><h2>Export proof</h2><label for="method">Select a proof</label><select id="method"><option value="diffusion">Error diffusion</option><option value="nearest">Flat color</option></select><div class="actions"><button class="primary" id="png">Download PNG</button><button id="json">Download palette report</button></div><p id="downloadStatus" role="status"></p><details><summary>How to read the errors</summary><p>Lower pixel error means closer individual colors (scaled OKLab RMSE). Lower local tone error means closer average light in 4 × 4 pixel regions (scaled linear RGB RMSE). Diffusion may increase pixel error while improving local tone.</p><p>The diffusion scan runs left-to-right, top-to-bottom. It distributes clipped linear RGB residuals to neighboring pixels; errors outside the image are discarded.</p></details></section></div>
+<footer>Offline AI-assisted prototype. This is a digital RGB approximation, not color-managed ink separation, CMYK conversion, ICC proofing, or a guarantee of physical printing results.</footer>
+</main>
+<script>/* CORE */</script><script>/* ILLUSTRATION */</script><script>/* APP */</script>
+</body></html>

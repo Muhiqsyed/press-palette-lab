@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Press Palette Lab</title><style>:root{color-scheme:light;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;color:#272b29;background:#e8e5dd}*{box-sizing:border-box}body{margin:0}header{background:#292f2e;color:#fff;padding:18px max(20px,calc((100vw - 1200px)/2));display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}h1{font-family:Georgia,serif;font-size:27px;line-height:1.15;margin:0;font-weight:normal}header span{font-size:14px;color:#e4d9b9}main{max-width:1240px;margin:0 auto;padding:24px 20px}h2{font-family:Georgia,serif;font-size:22px;margin:0 0 14px;font-weight:normal}h3{margin:0 0 7px;font-size:16px}p{line-height:1.5;margin:8px 0}.intro{margin:0 0 18px;max-width:840px}.controls{display:grid;grid-template-columns:220px 1fr;gap:20px;background:#fbfaf6;padding:20px;border:1px solid #aea99b;align-items:end}.control-set{display:flex;flex-direction:column;gap:8px}.controls label{font-weight:600;font-size:14px}select,input,button{font:inherit}select{background:#fff;border:1px solid #817e75;padding:9px;width:100%;border-radius:2px}button{border:1px solid #394a44;background:#f9f8f2;color:#222;padding:9px 13px;border-radius:3px;cursor:pointer}button.primary{background:#394a44;color:#fff}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #a85425;outline-offset:2px}.palette-top{display:flex;align-items:end;flex-wrap:wrap;gap:10px}.palette-top>div{flex:1;min-width:170px}.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.swatch{display:flex;align-items:center;gap:5px;padding:5px;border:1px solid #c6c0b0;background:white}.swatch input[type=color]{width:34px;height:34px;padding:0;border:0;cursor:pointer}.swatch input[type=text]{width:81px;padding:6px 3px;border:1px solid #aea99b;font-family:monospace;font-size:14px}.error{color:#8f2522;font-weight:600;margin:12px 0}.error:empty{display:none}.comparison{margin-top:22px}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sheet{background:#fcfaf5;border:1px solid #aea99b;padding:13px;position:relative}.sheet canvas{width:100%;aspect-ratio:3/2;display:block;image-rendering:pixelated;border:1px solid #999;height:auto}.sheet .note{font-size:13px;color:#52584f}.sheet figcaption{margin:0 0 10px}.sheet figure{margin:0}.metrics{display:grid;gap:7px;margin-top:12px;font-variant-numeric:tabular-nums;font-size:14px}.metrics>div{display:flex;justify-content:space-between;border-bottom:1px solid #d5d0c2;padding:4px 0;gap:4px}.metrics b{white-space:nowrap}.bands{display:flex;height:18px;margin-top:12px;border:1px solid #aaa;background:#fff}.bands span{display:block;height:100%}.report{margin-top:22px;display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.report>section{background:#fcfaf5;border:1px solid #aea99b;padding:20px;min-width:0}.counts{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.counts th,.counts td{text-align:right;border-bottom:1px solid #d6d2c6;padding:8px 3px}.counts th:first-child,.counts td:first-child{text-align:left}.chip{width:15px;height:15px;display:inline-block;vertical-align:middle;border:1px solid #777;margin-right:5px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.legend{font-size:14px;color:#52584f}details{border-top:1px solid #cbc5b8;margin-top:14px;padding-top:12px}summary{cursor:pointer;font-weight:600}footer{font-size:13px;color:#555;margin-top:24px}#downloadStatus{min-height:1.5em;font-size:14px}#verdict{padding:12px 15px;margin-top:12px;border-left:4px solid #657c72;background:#e4ebe3;font-size:15px}@media(max-width:790px){.controls{grid-template-columns:1fr;gap:16px}.board{grid-template-columns:1fr 1fr}.sheet:first-child{grid-column:1/-1;max-width:456px;width:100%}.report{grid-template-columns:1fr}}@media(max-width:480px){main{padding:16px 12px}header{padding:15px 12px}.controls{padding:13px}.board{grid-template-columns:1fr}.sheet:first-child{max-width:none;grid-column:auto}.report>section{padding:13px}.palette-top{gap:8px}.swatches{gap:6px}.swatch input[type=text]{width:73px}.sheet .note{font-size:14px}}
+@media(max-width:480px){.palette-top>div{flex-basis:100%}.palette-top>button{flex:1}.counts th,.counts td{padding:9px 2px}}
+</style></head>
+<body>
+<header><h1>Press Palette Lab</h1><span>Limited-color digital illustration proof</span></header>
+<main>
+<p class="intro">Compare a clean flat-color proof with a stippled proof before committing to a small digital palette. Both use exactly the same set of colors.</p>
+<section class="controls" aria-label="Proof settings">
+<div class="control-set"><label for="scene">Source illustration</label><select id="scene"><option value="estuary">Evening estuary</option><option value="orchard">Autumn orchard</option></select><p class="legend">144 × 96 pixels · synthetic RGB artwork</p></div>
+<div><div class="palette-top"><div class="control-set"><label for="preset">Palette</label><select id="preset"><option value="coastal">Coastal poster · 4 colors</option><option value="earth">Autumn print · 5 colors</option><option value="mono">Three-tone monochrome</option><option value="custom">Custom palette</option></select></div><button id="add" type="button">Add color</button><button id="remove" type="button">Remove last</button></div><div class="swatches" id="swatches"></div></div>
+</section>
+<p id="error" class="error" role="alert"></p>
+<section class="comparison" aria-labelledby="proofTitle"><h2 id="proofTitle">Proof comparison</h2><div class="board">
+<div class="sheet"><figure><figcaption><h3>Source plate</h3><span class="note">Full RGB, no palette limit</span></figcaption><canvas width="144" height="96" id="source" role="img" aria-label="Original synthetic illustration"></canvas></figure><p class="note">Reference only; not exported as a reduced-color proof.</p></div>
+<div class="sheet"><figure><figcaption><h3>Flat color</h3><span class="note">Nearest OKLab color</span></figcaption><canvas width="144" height="96" id="nearest" role="img" aria-label="Nearest palette color mapped illustration"></canvas></figure><div class="metrics"><div>Pixel error <b id="nearestPixel">—</b></div><div>Local tone error <b id="nearestLocal">—</b></div></div><div class="bands" id="nearestBands" aria-label="Nearest palette proportions"></div></div>
+<div class="sheet"><figure><figcaption><h3>Error diffusion</h3><span class="note">Floyd–Steinberg stipple</span></figcaption><canvas width="144" height="96" id="diffusion" role="img" aria-label="Error diffusion mapped illustration"></canvas></figure><div class="metrics"><div>Pixel error <b id="diffusionPixel">—</b></div><div>Local tone error <b id="diffusionLocal">—</b></div></div><div class="bands" id="diffusionBands" aria-label="Diffusion palette proportions"></div></div>
+</div><p id="verdict" aria-live="polite"></p></section>
+<div class="report"><section><h2>Color usage</h2><table class="counts"><thead><tr><th scope="col">Palette color</th><th scope="col">Flat pixels</th><th scope="col">Diffused pixels</th></tr></thead><tbody id="counts"></tbody></table><p class="legend">Each proof contains 13,824 pixels. Numbers are exact; unused colors remain listed.</p></section>
+<section><h2>Export proof</h2><label for="method">Select a proof</label><select id="method"><option value="diffusion">Error diffusion</option><option value="nearest">Flat color</option></select><div class="actions"><button class="primary" id="png">Download PNG</button><button id="json">Download palette report</button></div><p id="downloadStatus" role="status"></p><details><summary>How to read the errors</summary><p>Lower pixel error means closer individual colors (scaled OKLab RMSE). Lower local tone error means closer average light in 4 × 4 pixel regions (scaled linear RGB RMSE). Diffusion may increase pixel error while improving local tone.</p><p>The diffusion scan runs left-to-right, top-to-bottom. It distributes clipped linear RGB residuals to neighboring pixels; errors outside the image are discarded.</p></details></section></div>
+<footer>Offline AI-assisted prototype. This is a digital RGB approximation, not color-managed ink separation, CMYK conversion, ICC proofing, or a guarantee of physical printing results.</footer>
+</main>
+<script>/* Pure, dependency-free RGB palette mapping. */
+(function(root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.PaletteLab = api;
+})(typeof globalThis === "undefined" ? this : globalThis, function() {
+  "use strict";
+  const clip = x => Math.max(0, Math.min(1, x));
+  const lin = n => { const x = n / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; };
+  const rgbToLinear = rgb => rgb.map(lin);
+  function linearToLab([r,g,b]) {
+    const l = Math.cbrt(.4122214708*r + .5363325363*g + .0514459929*b);
+    const m = Math.cbrt(.2119034982*r + .6806995451*g + .1073969566*b);
+    const s = Math.cbrt(.0883024619*r + .2817188376*g + .6299787005*b);
+    return [.2104542553*l + .793617785*m - .0040720468*s,
+            1.9779984951*l - 2.428592205*m + .4505937099*s,
+            .0259040371*l + .7827717662*m - .808675766*s];
+  }
+  const d2 = (a,b) => (a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
+  function validatePalette(colors) {
+    if (!Array.isArray(colors) || colors.length < 3 || colors.length > 6) throw new Error("Choose 3–6 distinct colors.");
+    if (!colors.every(c => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c))) throw new Error("Use six-digit RGB hex colors, e.g. #426d78.");
+    const normalized = colors.map(c=>c.toLowerCase());
+    if (new Set(normalized).size !== colors.length) throw new Error("Palette contains duplicate colors. Choose distinct colors.");
+    return normalized;
+  }
+  function parse(c) { return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); }
+  function validate(image) {
+    if (!image || !Number.isInteger(image.width) || !Number.isInteger(image.height) || image.width < 1 || image.height < 1 || image.width*image.height > 262144) throw new Error("Image dimensions must describe 1–262,144 pixels.");
+    if (!image.pixels || image.pixels.length !== image.width*image.height*3 || !Array.from(image.pixels).every(x => Number.isInteger(x) && x >=0 && x <=255)) throw new Error("Image must contain one RGB byte triplet per pixel.");
+  }
+  // Flat RGB triplets, no alpha.
+  function mapImage(image, colors, method) {
+    validate(image);
+    const palette = validatePalette(colors);
+    if (method !== "nearest" && method !== "diffusion") throw new Error("Unknown mapping method.");
+    const {width:w,height:h,pixels} = image;
+    const rgb = palette.map(parse), linear = rgb.map(rgbToLinear), labs = linear.map(linearToLab);
+    const work = Float64Array.from(pixels, lin);
+    const out = new Uint8Array(pixels.length), counts = new Array(colors.length).fill(0);
+    const diffuse = (x,y,error,k) => {
+      if (x<0 || x>=w || y<0 || y>=h) return;
+      const i=3*(y*w+x);
+      for(let c=0;c<3;c++) work[i+c] += error[c]*k;
+    };
+    for (let y=0;y<h;y++) for(let x=0;x<w;x++) {
+      const i=3*(y*w+x);
+      const sample = [clip(work[i]),clip(work[i+1]),clip(work[i+2])];
+      const lab = linearToLab(sample);
+      let best=0, distance=d2(lab,labs[0]);
+      for(let p=1;p<labs.length;p++) {
+        const candidate=d2(lab,labs[p]);
+        if(candidate<distance) { best=p; distance=candidate; }
+      }
+      out.set(rgb[best],i); counts[best]++;
+      if (method==="diffusion") {
+        const err=sample.map((v,c)=>v-linear[best][c]);
+        diffuse(x+1,y,err,7/16);
+        diffuse(x-1,y+1,err,3/16);
+        diffuse(x,y+1,err,5/16);
+        diffuse(x+1,y+1,err,1/16);
+      }
+    }
+    return {width:w,height:h,pixels:out,method,palette,counts};
+  }
+  // Pixel metric: root mean square Euclidean OKLab error (scaled by 100).
+  // Block metric: RMSE of linear RGB mean in nonoverlapping 4x4 blocks; edge blocks weighted by pixel count.
+  function metrics(original, mapped, block=4) {
+    validate(original); validate(mapped);
+    if (original.width!==mapped.width || original.height!==mapped.height) throw new Error("Image dimensions must match.");
+    if (!Number.isInteger(block) || block<1 || block>64) throw new Error("Block side must be an integer from 1 to 64.");
+    const {width:w,height:h,pixels:a}=original, b=mapped.pixels;
+    const aLin=Float64Array.from(a,lin), bLin=Float64Array.from(b,lin);
+    let pixelSum=0,blockSum=0;
+    for(let i=0;i<a.length;i+=3) pixelSum+=d2(linearToLab(aLin.slice(i,i+3)),linearToLab(bLin.slice(i,i+3)));
+    for(let y=0;y<h;y+=block) for(let x=0;x<w;x+=block) {
+      let n=0, sum=[0,0,0];
+      for(let yy=y;yy<Math.min(y+block,h);yy++) for(let xx=x;xx<Math.min(x+block,w);xx++) {
+        const i=3*(yy*w+xx);n++;
+        for(let c=0;c<3;c++) sum[c]+=aLin[i+c]-bLin[i+c];
+      }
+      blockSum+=sum.reduce((s,t)=>s+(t/n)**2,0)*n;
+    }
+    return {pixelLabRmse:100*Math.sqrt(pixelSum/(w*h)),localLinearRmse:100*Math.sqrt(blockSum/(3*w*h)),blockSide:block};
+  }
+  return {lin,linearToLab,validatePalette,mapImage,metrics};
+});
+</script><script>/* Deterministic fields; no photos or external assets. */
+(function(root,factory){
+  if(typeof module==="object" && module.exports) module.exports=factory();
+  else root.makeIllustration=factory();
+})(typeof globalThis==="undefined"?this:globalThis,function(){
+  return function(scene="estuary") {
+    const width=144,height=96,pixels=new Uint8Array(width*height*3);
+    const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*Math.max(0,Math.min(1,t)));
+    for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
+      const X=x/width,Y=y/height;
+      let c;
+      if(scene==="orchard") {
+        c=mix([235,209,156],[97,126,108],Y);
+        const hill=.51+.045*Math.sin(X*13);
+        if(Y>hill) c=mix([160,165,105],[42,84,65],(Y-hill)/.49);
+        for(const [cx,cy,r] of [[.18,.34,.142],[.47,.31,.18],[.77,.38,.13]]) {
+          if(Math.abs(X-cx)<.014 && Y>cy && Y<.79) c=mix([118,73,45],[64,54,44],Y);
+          const dx=(X-cx)*1.35,dy=Y-cy;
+          if(dx*dx+dy*dy < r*r) {
+            const f=(dx*dx+dy*dy)/(r*r),glow=(1-Y)*.4+(1-f)*.35;
+            c=mix([37,77,61],[202,174,90],glow);
+            if((x*17+y*23)%67<3)c=[211,100,62];
+          }
+        }
+      } else {
+        c=mix([36,73,104],[245,190,131],Y/.58);
+        const sun=(X-.71)**2*2.25+(Y-.28)**2;
+        if(sun<.12**2)c=mix([238,118,66],[255,226,143],1-Math.sqrt(sun)/.12);
+        const ridge1=.48+.07*Math.sin(12*X)+.028*Math.cos(34*X);
+        const ridge2=.60+.075*Math.sin(7*X+1)+.025*Math.cos(23*X);
+        if(Y>ridge1)c=mix([139,155,149],[72,112,122],(Y-ridge1)/.52);
+        if(Y>ridge2)c=mix([75,112,113],[27,66,77],(Y-ridge2)/.4);
+        const riverCenter=.52+.20*Math.sin((Y-.61)*9),riverHalf=.012+Math.max(0,Y-.60)*.54;
+        if(Y>.60 && Math.abs(X-riverCenter)<riverHalf)
+          c=mix([205,184,150],[88,146,157],.46+.30*Math.sin(Y*49)+.24*(Y-.6)/.4);
+        if(Y>.84+.05*Math.cos(X*17) && Math.abs(X-riverCenter)>riverHalf*.9)c=mix([35,71,63],[52,89,61],X);
+        if(Y>.83 && (x*19+y*11)%59<2 && Math.abs(X-riverCenter)>riverHalf)c=[130,158,99];
+      }
+      const i=(y*width+x)*3;
+      // Gentle deterministic texture; every channel stays an RGB byte.
+      const grain=((x*31+y*53)%9)-4;
+      for(let k=0;k<3;k++)pixels[i+k]=Math.round(Math.max(0,Math.min(255,c[k]+grain)));
+    }
+    return {width,height,pixels};
+  };
+});
+</script><script>(function(){
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const presets={coastal:["#223f52","#527f88","#e8ac6d","#f3dfb0"],earth:["#344c39","#789070","#bda86e","#d87549","#f4dfb8"],mono:["#282c31","#90969a","#f5f4ee"]};
+  const extras=["#b45c47","#8b778e","#465644","#d8b14b","#141a1e","#f6f7ee"];
+  let palette=presets.coastal.slice(), data=null;
+  function swatches(){
+    $("swatches").replaceChildren();
+    palette.forEach((value,i)=>{
+      const row=document.createElement("div");row.className="swatch";
+      const picker=document.createElement("input");picker.type="color";picker.value=/^#[\da-f]{6}$/i.test(value)?value:"#000000";picker.setAttribute("aria-label","Choose color "+(i+1));
+      const input=document.createElement("input");input.type="text";input.value=value;input.maxLength=7;input.spellcheck=false;input.setAttribute("aria-label","Hex color "+(i+1));
+      function edit(v){palette[i]=v;$("preset").value="custom";render();}
+      picker.addEventListener("input",()=>{input.value=picker.value;edit(picker.value);});
+      input.addEventListener("input",()=>{if(/^#[\da-f]{6}$/i.test(input.value))picker.value=input.value;edit(input.value);});
+      row.append(picker,input);$("swatches").append(row);
+    });
+    $("add").disabled=palette.length>=6;$("remove").disabled=palette.length<=3;
+  }
+  function draw(id,image){
+    const c=$(id),ctx=c.getContext("2d"); c.width=image.width;c.height=image.height;
+    const d=ctx.createImageData(image.width,image.height);
+    for(let i=0,j=0;i<image.pixels.length;i+=3,j+=4){d.data[j]=image.pixels[i];d.data[j+1]=image.pixels[i+1];d.data[j+2]=image.pixels[i+2];d.data[j+3]=255;}
+    ctx.putImageData(d,0,0);
+  }
+  function blank(){
+    for(const k of ["nearest","diffusion"]){const c=$(k); c.getContext("2d").clearRect(0,0,c.width,c.height);$(k+"Pixel").textContent="—";$(k+"Local").textContent="—";$(k+"Bands").replaceChildren();}
+    $("counts").replaceChildren();$("verdict").textContent="Choose a valid palette to produce both proofs."; data=null;
+    $("png").disabled=$("json").disabled=true;
+  }
+  function render(){
+    $("downloadStatus").textContent="";
+    const source=makeIllustration($("scene").value);draw("source",source);
+    try{
+      const normalized=PaletteLab.validatePalette(palette);
+      const nearest=PaletteLab.mapImage(source,normalized,"nearest"), diffusion=PaletteLab.mapImage(source,normalized,"diffusion");
+      const ms={nearest:PaletteLab.metrics(source,nearest),diffusion:PaletteLab.metrics(source,diffusion)};
+      data={nearest,diffusion,metrics:ms,scene:$("scene").value};
+      $("error").textContent="";$("png").disabled=$("json").disabled=false;
+      for(const [name,mapped] of Object.entries({nearest,diffusion})){
+        draw(name,mapped);$(name+"Pixel").textContent=ms[name].pixelLabRmse.toFixed(2);$(name+"Local").textContent=ms[name].localLinearRmse.toFixed(2);
+        $(name+"Bands").replaceChildren();
+        mapped.palette.forEach((c,i)=>{const segment=document.createElement("span");segment.style.backgroundColor=c;segment.style.width=(100*mapped.counts[i]/(source.width*source.height))+"%";segment.title=c+" · "+mapped.counts[i]+" pixels";$(name+"Bands").append(segment);});
+      }
+      $("counts").replaceChildren();
+      normalized.forEach((c,i)=>{const row=document.createElement("tr"),color=document.createElement("td"),chip=document.createElement("span");chip.className="chip";chip.style.backgroundColor=c;color.append(chip,c);row.append(color);for(const p of [nearest,diffusion]){const td=document.createElement("td");td.textContent=p.counts[i].toLocaleString("en-US");row.append(td);}$("counts").append(row);});
+      const n=ms.nearest.localLinearRmse,d=ms.diffusion.localLinearRmse;
+      if(n-d>.005)$("verdict").textContent="Diffusion reduces local tone error by "+(100*(n-d)/n).toFixed(1)+"%. Compare its grain with the flatter proof; the best choice depends on the intended style.";
+      else if(d-n>.005)$("verdict").textContent="This palette produces lower local tone error with flat color. Diffusion is not always an improvement.";
+      else $("verdict").textContent="The proofs have nearly equal local tone error. Choose the texture that suits the artwork.";
+    }catch(e){$("error").textContent=e.message;blank();}
+  }
+  function download(blob,name){const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$("downloadStatus").textContent="Download prepared: "+name;}
+  $("png").addEventListener("click",()=>{if(!data)return;const m=$("method").value,scene=data.scene;
+    $(m).toBlob(blob=>{if(blob)download(blob,scene+"-"+m+".png");else $("downloadStatus").textContent="PNG creation failed.";}, "image/png");});
+  $("json").addEventListener("click",()=>{if(!data)return;const m=$("method").value,p=data[m];const report={format:"press-palette-lab/v1",source:data.scene,width:p.width,height:p.height,exportProof:m,palette:p.palette.map((color,i)=>({color,nearestPixels:data.nearest.counts[i],diffusionPixels:data.diffusion.counts[i]})),metrics:data.metrics,model:"sRGB → linear RGB → OKLab nearest; optional Floyd–Steinberg linear residual, clipped sample, no edge renormalization",limitations:"Synthetic RGB digital approximation only; no ICC/CMYK or physical printing guarantees."};download(new Blob([JSON.stringify(report,null,2)+"\n"],{type:"application/json"}),data.scene+"-palette.json");});
+  $("scene").addEventListener("change",render);
+  $("preset").addEventListener("change",()=>{if(presets[$("preset").value])palette=presets[$("preset").value].slice();swatches();render();});
+  $("add").addEventListener("click",()=>{if(palette.length<6){palette.push(extras.find(c=>!palette.some(p=>p.toLowerCase()===c)));$("preset").value="custom";swatches();render();}});
+  $("remove").addEventListener("click",()=>{if(palette.length>3){palette.pop();$("preset").value="custom";swatches();render();}});
+  swatches();render();
+})();
+</script>
+</body></html>
